@@ -1,0 +1,17 @@
+{
+  "name": "mailda-probe-node",
+  "main": "index.js",
+  "compatibility_date": "2026-08-01",
+  // Mirrors the real `node` Worker: sole holder of every data binding.
+  // Every resource is declared WITHOUT an id, which is what triggers provisioning.
+  "d1_databases": [{ "binding": "CATALOG","database_id": "f2ddb0ee-3778-4690-9897-134031e190f4","database_name": "mailda-probe-node" }],
+  "r2_buckets": [{ "binding": "EVIDENCE","bucket_name": "mailda-probe-node","preview_bucket_name": "mailda-probe-node" }],
+  "queues": {
+    "producers": [{ "binding": "INBOUND", "queue": "mailda-probe-inbound" }]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MAILBOX", "class_name": "MailboxDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MailboxDO"] }],
+  "services": [{ "binding": "EFFECTS", "service": "mailda-probe-effects" }]
+}
